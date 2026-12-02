@@ -385,6 +385,15 @@ footer a:hover{color:#fff}
 .fc-test{background:var(--primary);border-color:var(--primary);color:#fff}
 .fc .tel-s,.fc .m-s{display:none}
 .btn-kakao{background:#fee500;color:#191919}
+.info-room{display:flex;align-items:center;gap:18px;flex-wrap:wrap;justify-content:space-between;background:#fee500;color:#191600;border-radius:22px;padding:26px 30px}
+.info-room.compact{margin:22px 0;padding:20px 22px;border-radius:16px}
+.info-room>div{flex:1 1 320px}
+.info-room .ir-tag{display:inline-block;background:#191600;color:#fee500;font-weight:800;font-size:.78rem;border-radius:99px;padding:4px 12px;margin-bottom:8px}
+.info-room h3{color:#191600;font-size:1.45rem;margin:0 0 6px}
+.info-room.compact h3{font-size:1.15rem}
+.info-room p{margin:0;color:#3b3500}
+.info-room a.ir-btn{background:#191600;color:#fee500;font-weight:900;border-radius:99px;padding:14px 26px;text-decoration:none;white-space:nowrap}
+.info-room a.ir-btn:hover{background:#3b3500}
 
 /* 간편선택 팝업(quick.js) */
 .q-modal{display:none;position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.55);backdrop-filter:blur(4px);align-items:center;justify-content:center;padding:18px}

@@ -128,7 +128,7 @@ try { if (/[?&]nopop/.test(location.search)) sessionStorage.setItem('qpick2', '1
   /* 2026-11-10: 카톡 상담 버튼 — 카톡방을 열기 전에 이름·연락처를 먼저 받아 상담 시트에 남긴다
      (카톡으로만 상담하면 연락처 확보가 어렵다는 사용자 요청). 한 번 남긴 브라우저는 다음부터 바로 카톡방이 열린다. */
   function kakaoGate(){
-    var links = document.querySelectorAll('a[href*="open.kakao.com"]');
+    var links = document.querySelectorAll('a[href*="open.kakao.com"]:not([data-nogate])');
     if (!links.length) return;
     var m = document.createElement('div');
     m.className = 'q-modal'; m.id = 'kgate';
