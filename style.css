@@ -170,10 +170,11 @@ header{position:sticky;top:0;z-index:50;background:rgba(251,247,245,.88);backdro
 .slist a:hover i{transform:translateX(4px);color:var(--hl)}
 
 /* 진행 단계 */
-.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;counter-reset:s;position:relative}
-.steps::before{content:"";position:absolute;left:4%;right:4%;top:23px;height:1px;background:var(--line)}
-.steps div{position:relative;padding:58px 6px 0}
-.steps div::before{counter-increment:s;content:counter(s);position:absolute;top:0;left:0;width:46px;height:46px;border-radius:50%;background:var(--bg);border:1px solid rgba(122,31,61,.45);color:var(--hl);display:grid;place-items:center;font-weight:800;font-family:var(--head)}
+/* 2026-12-04 사용자: 단계가 4개일 때 왼쪽으로 쏠림 → 개수만큼 칸을 나누고 가운데 정렬, 선은 동그라미 사이만 */
+.steps{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:18px;counter-reset:s;position:relative}
+.steps div{position:relative;padding:58px 6px 0;text-align:center}
+.steps div:not(:last-child)::after{content:"";position:absolute;top:23px;left:calc(50% + 30px);width:calc(100% + 18px - 60px);height:1px;background:var(--line)}
+.steps div::before{counter-increment:s;content:counter(s);position:absolute;top:0;left:calc(50% - 23px);width:46px;height:46px;border-radius:50%;background:var(--bg);border:1px solid rgba(122,31,61,.45);color:var(--hl);display:grid;place-items:center;font-weight:800;font-family:var(--head)}
 .steps b{display:block;margin-bottom:4px;font-size:1.04rem}
 .steps span{font-size:.9rem;color:var(--ink-soft)}
 .steps.s6{grid-template-columns:repeat(6,1fr)}
@@ -432,6 +433,8 @@ footer a:hover{color:#fff}
 
 @media(max-width:900px){
   .g3,.g4,.steps,.stat-strip{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-auto-flow:row}
+  .steps div::after{display:none}
   .steps.s6{grid-template-columns:repeat(3,1fr)}
   .grade-chips{grid-template-columns:repeat(4,1fr)}
   .tiles{grid-template-columns:repeat(3,1fr)}
@@ -449,7 +452,7 @@ footer a:hover{color:#fff}
 @media(max-width:640px){
   section{padding:46px 0}
   .g2,.g3,.g4,.steps,.steps.s6,.price-grid{grid-template-columns:1fr}
-  .steps{gap:10px}.steps div{padding:4px 0 4px 58px;min-height:46px}.steps div b{display:block;margin:0}.steps div::after{display:none}
+  .steps{gap:10px}.steps div{padding:4px 0 4px 58px;min-height:46px;text-align:left}.steps div::before{left:0}.steps div b{display:block;margin:0}.steps div::after{display:none}
   .t-slide{flex-basis:78%}
   .grade-chips{grid-template-columns:repeat(3,1fr)}
   .free-test{flex-direction:column;align-items:stretch;text-align:center}
