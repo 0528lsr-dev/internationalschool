@@ -42,7 +42,15 @@
         else cnt.innerHTML = '목록에 없어도 수업 가능합니다 — <a href="/contact.html">상담 신청 →</a>';
       }
     };
-    q.addEventListener('input', run);
+    /* 2026-12-08 사용자: "검색 결과가 바로 안 보이고 내려야 보인다" — 검색 중엔 위 설명·지역 버튼을 접고 검색창을 화면 위로 올린다 */
+    var bar = q.closest('.toolbar'), wasOn = false;
+    q.addEventListener('input', function(){
+      run();
+      var on = !!q.value.trim();
+      document.body.classList.toggle('is-searching', on);
+      if (on && !wasOn && bar) { var y = bar.getBoundingClientRect().top + window.pageYOffset - 70; window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' }); }
+      wasOn = on;
+    });
     try { var pre = new URLSearchParams(location.search).get('q'); if (pre) { q.value = pre; run(); } } catch (_) {}
   }
 

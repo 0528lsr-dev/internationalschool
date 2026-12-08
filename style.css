@@ -248,6 +248,8 @@ header{position:sticky;top:0;z-index:50;background:rgba(251,247,245,.88);backdro
 .rtabs button{padding:8px 15px;border:1px solid var(--line);background:var(--surface);border-radius:999px;font-size:.88rem;font-weight:600;color:var(--ink);cursor:pointer;font-family:inherit}
 .rtabs button[aria-pressed="true"]{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
 .is-off{display:none!important}
+.is-searching .page-hero .lead,.is-searching .page-hero>.wrap>.chips,.is-searching .sido-nav{display:none!important}
+.is-searching #finder{padding-top:0}
 
 /* 검색 */
 .toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:20px}
