@@ -52,7 +52,7 @@
       if (v) cities.forEach(function(c){
         if (c.classList.contains('is-off')) return;
         var city = c.querySelector('h3 a').textContent.trim();
-        [].slice.call(c.querySelectorAll('.sgrid a:not(.is-off)')).forEach(function(a){ hits.push([a.getAttribute('href'), a.textContent.trim().replace(/\s+/g, ' '), city]); });
+        [].slice.call(c.querySelectorAll('.sgrid a:not(.is-off)')).forEach(function(a){ hits.push([a.getAttribute('href'), (a.getAttribute('data-n') || (a.querySelector('b') || a).textContent).trim(), city]); });
       });
       if (!hits.length) { drop.classList.add('is-off'); drop.innerHTML = ''; return; }
       drop.innerHTML = hits.slice(0, 8).map(function(h){ return '<a href="' + esc(h[0]) + '"><b>' + esc(h[1]) + '</b><span>' + esc(h[2]) + '</span></a>'; }).join('')
