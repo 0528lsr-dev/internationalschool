@@ -42,16 +42,27 @@
         else cnt.innerHTML = '목록에 없어도 수업 가능합니다 — <a href="/contact.html">상담 신청 →</a>';
       }
     };
-    /* 2026-12-08 사용자: "검색 결과가 바로 안 보이고 내려야 보인다" — 검색 중엔 위 설명·지역 버튼을 접고 검색창을 화면 위로 올린다 */
-    var bar = q.closest('.toolbar'), wasOn = false;
-    q.addEventListener('input', function(){
-      run();
-      var on = !!q.value.trim();
-      document.body.classList.toggle('is-searching', on);
-      if (on && !wasOn && bar) { var y = bar.getBoundingClientRect().top + window.pageYOffset - 70; window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' }); }
-      wasOn = on;
-    });
-    try { var pre = new URLSearchParams(location.search).get('q'); if (pre) { q.value = pre; run(); } } catch (_) {}
+    /* 2026-12-08 사용자: "검색 결과가 내려야 보인다" + "한 글자만 쳐도 화면이 내려가면 안 된다"
+       — 화면은 그대로 두고, 맞는 학교를 검색창 바로 아래 목록(최대 8개)으로 띄운다 */
+    var bar = q.closest('.toolbar'), drop = document.createElement('div');
+    drop.className = 'qdrop is-off'; if (bar) bar.appendChild(drop);
+    var esc = function(t){ return t.replace(/[&<>"]/g, function(ch){ return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]; }); };
+    var showDrop = function(){
+      var v = q.value.trim(), hits = [];
+      if (v) cities.forEach(function(c){
+        if (c.classList.contains('is-off')) return;
+        var city = c.querySelector('h3 a').textContent.trim();
+        [].slice.call(c.querySelectorAll('.sgrid a:not(.is-off)')).forEach(function(a){ hits.push([a.getAttribute('href'), a.textContent.trim().replace(/\s+/g, ' '), city]); });
+      });
+      if (!hits.length) { drop.classList.add('is-off'); drop.innerHTML = ''; return; }
+      drop.innerHTML = hits.slice(0, 8).map(function(h){ return '<a href="' + esc(h[0]) + '"><b>' + esc(h[1]) + '</b><span>' + esc(h[2]) + '</span></a>'; }).join('')
+        + (hits.length > 8 ? '<a class="qdrop-all" href="#finder">결과 ' + hits.length + '개 모두 보기 ↓</a>' : '');
+      drop.classList.remove('is-off');
+    };
+    q.addEventListener('input', function(){ run(); showDrop(); });
+    q.addEventListener('focus', showDrop);
+    q.addEventListener('blur', function(){ setTimeout(function(){ drop.classList.add('is-off'); }, 200); });
+    try { var pre = new URLSearchParams(location.search).get('q'); if (pre) { q.value = pre; run(); showDrop(); } } catch (_) {}
   }
 
   /* 시도 탭 (홈 지역 목록): 버튼을 누르면 그 시도 상자만 보인다 (HTML 에는 전부 들어 있어 검색엔진은 다 읽는다) */
