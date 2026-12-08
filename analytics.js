@@ -113,3 +113,8 @@
   window.addEventListener('pagehide', hot);
   setTimeout(hot, 180000);
 })();
+
+// 방문 통계 (2026-12-08, Cloudflare Worker site-stats. 도구: Desktop/방문통계_설치묶음/방문통계, 통계 화면 /stats). 내 기기 빼기: ?va_off=1
+(function () { var s = document.createElement('script'); s.async = true;
+  s.src = 'https://site-stats.stats-f4d9f9.workers.dev/v.js';
+  document.head.appendChild(s); })();
